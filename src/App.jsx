@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import MLTamilApp from "./MLTamilApp.jsx";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -1365,6 +1366,33 @@ function MCQPage() {
 
 export default function App() {
   const [active, setActive] = useState("overview");
+  const [showTamil, setShowTamil] = useState(false);
+
+  if (showTamil) {
+    return (
+      <div style={{ position: "relative" }}>
+        <button 
+          onClick={() => setShowTamil(false)}
+          style={{
+            position: "absolute",
+            top: "24px",
+            right: "48px",
+            background: "var(--accent)",
+            color: "#fff",
+            border: "none",
+            padding: "8px 16px",
+            borderRadius: "20px",
+            fontSize: "14px",
+            cursor: "pointer",
+            zIndex: 1000
+          }}
+        >
+          Read in English
+        </button>
+        <MLTamilApp />
+      </div>
+    );
+  }
 
   const pages = {
     overview: <OverviewPage />,
@@ -1379,6 +1407,24 @@ export default function App() {
     <>
       <style>{styles}</style>
       <div className="app-wrap">
+        <button 
+          onClick={() => setShowTamil(true)}
+          style={{
+            position: "absolute",
+            top: "24px",
+            right: "48px",
+            background: "var(--accent)",
+            color: "#fff",
+            border: "none",
+            padding: "8px 16px",
+            borderRadius: "20px",
+            fontSize: "14px",
+            cursor: "pointer",
+            zIndex: 1000
+          }}
+        >
+          ML தமிழில்
+        </button>
         <nav className="sidebar">
           <div className="sidebar-logo">
             <div className="title">ML Study<br />Guide</div>
